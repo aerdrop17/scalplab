@@ -1,0 +1,27 @@
+# Contoh konfigurasi ScalpLab (salin ke config.toml, jangan commit data privat)
+[meme_future]
+capital_usd = 100
+risk_usd = 2
+leverage = 5
+max_open = 2
+daily_stop_r = -3
+weekly_stop_r = -6
+cost_pct = 0.10
+
+[meme_future.filter_longgar]
+min_net_rr = 1.3
+sl_min_pct = 0.5
+sl_max_pct = 3.0
+pending_expiry_hours = 2
+time_stop_hours = 4
+
+[future]
+risk_pct_capital = 1.0
+min_gross_rr = 1.2
+sl_min_pct = 0.5
+sl_max_pct = 4.0
+pending_expiry_hours = 6
+time_stop_hours = 24
+
+[providers]
+order = ["binance", "bitunix", "mexc", "gate"]
