@@ -20,7 +20,7 @@ inti ScalpLab hanya memakai Python standard library.
 
 ```bash
 # 1. Ambil repo
-git clone https://github.com/aerdrop17-bot/scalplab.git
+git clone https://github.com/aerdrop17/scalplab.git
 cd scalplab
 
 # 2. (Opsional) dependensi pengembangan

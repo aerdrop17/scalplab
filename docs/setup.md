@@ -3,7 +3,7 @@
 Syarat: Python 3.10+, git. Inti ScalpLab tanpa dependensi eksternal.
 
 ```bash
-git clone https://github.com/aerdrop17-bot/scalplab.git
+git clone https://github.com/aerdrop17/scalplab.git
 cd scalplab
 python3 -m pip install -r requirements.txt   # kosong/opsional, aman dilewati
 make test                                     # semua tes
