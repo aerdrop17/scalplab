@@ -26,3 +26,16 @@ aturan risiko, filter, dan jurnal adalah aturan sendiri — lihat `skill/SKILL.m
 - `templates/` — template jurnal.
 
 Dibangun pelan-pelan sejak 20 Des 2026.
+
+## CLI
+
+```bash
+python3 scalplab.py screen BTCUSDT ETHUSDT --provider binance --failover
+python3 scalplab.py screen WIFUSDT --provider bitunix
+python3 scalplab.py screen SKYAIUSDT --provider mexc --fast
+python3 scalplab.py top-gainers
+python3 scalplab.py rr --entry 0.2611 --sl 0.2588 --tp 0.2649
+```
+
+Provider: binance, bitunix, mexc, gate (read-only publik, tanpa API key).
+Binance kadang HTTP 451; `--failover` jatuh otomatis ke provider berikutnya.
