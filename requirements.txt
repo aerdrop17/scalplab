@@ -1,0 +1,4 @@
+# ScalpLab inti hanya memakai Python standard library (3.10+).
+# Tidak ada dependensi wajib. Baris di bawah opsional untuk pengembangan:
+# pytest>=8.0        # menjalankan tes (atau: python3 tests/test_*.py)
+# requests>=2.32     # hanya bila adapter live nanti diaktifkan

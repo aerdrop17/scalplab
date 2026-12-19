@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scalplab"
+version = "0.2.0"
+description = "Forward test (paper trade) futures scalp dua mesin: FUTURE dan MEME FUTURE, screening SMC multi-provider, autotrade terkunci gerbang paper."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+scalplab = "scalplab:main"
+
+[tool.setuptools]
+py-modules = ["scalplab"]
+packages = ["scalplab_pkg"]
