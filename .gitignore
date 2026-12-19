@@ -1,0 +1,9 @@
+# Data privat — jangan pernah masuk repo
+*.env
+.env*
+*secret*
+*keypair*
+trade-journal.md
+shadow-journal.md
+output/
+__pycache__/
