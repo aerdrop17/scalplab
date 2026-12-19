@@ -1,6 +1,7 @@
 # Data privat — jangan pernah masuk repo
 *.env
 .env*
+!.env.example
 *secret*
 *keypair*
 trade-journal.md

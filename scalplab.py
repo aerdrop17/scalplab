@@ -38,7 +38,8 @@ def screen_one(symbol, provider, fast):
     else:     # FUTURE / meme 20: preset scalp 1h/15m/5m
         cmd += ["--preset", "scalp"]
     r = subprocess.run(cmd, cwd=SMC_DIR, capture_output=True, text=True, timeout=300)
-    ok = r.returncode == 0 and "451" not in (r.stdout + r.stderr)
+    out = r.stdout + r.stderr
+    ok = r.returncode == 0 and "HTTP 451" not in out and "451 Unavailable" not in out
     return ok, (r.stdout + r.stderr).strip().splitlines()[-3:]
 
 
@@ -75,6 +76,15 @@ def cmd_top_gainers(args):
 
 def cmd_rr(args):
     """RR bersih sesudah biaya estimasi, sesuai aturan ScalpLab."""
+    if args.entry <= 0 or args.sl <= 0 or args.tp <= 0:
+        raise SystemExit("error: entry/sl/tp harus > 0")
+    if args.entry == args.sl:
+        raise SystemExit("error: entry tidak boleh sama dengan SL")
+    long_side = args.sl < args.entry
+    if long_side and args.tp <= args.entry:
+        raise SystemExit("error: LONG (SL di bawah entry) TP harus di atas entry")
+    if not long_side and args.tp >= args.entry:
+        raise SystemExit("error: SHORT (SL di atas entry) TP harus di bawah entry")
     risk_pct = abs(args.entry - args.sl) / args.entry
     notional = args.risk / risk_pct
     cost = notional * args.cost_pct / 100

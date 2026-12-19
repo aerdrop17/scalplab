@@ -13,7 +13,8 @@ import os
 import re
 import sys
 
-OUT = os.path.expanduser("~/workspace/tools/smc-prompt/output")
+SMC_DIR = os.path.expanduser(os.environ.get("SMC_PROMPT_DIR", "~/workspace/tools/smc-prompt"))
+OUT = os.path.join(SMC_DIR, "output")
 HEADER_KEEP = ("Pair/Aset", "Current price", "ATR %", "Konteks Derivatif",
                "Benchmark BTC", "Level Likuiditas", "Sinyal Turtle")
 DROP = ("Kompresi volatilitas", "Volume candle terakhir")

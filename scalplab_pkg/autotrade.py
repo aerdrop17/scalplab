@@ -11,7 +11,7 @@ pemilik. Modul ini menegakkan gerbang itu di kode:
 - Batas risiko keras: maks 2 posisi, stop harian -3R, risiko per trade tetap.
 """
 from __future__ import annotations
-import os, json, datetime as dt
+import os, json, re, datetime as dt
 from dataclasses import dataclass
 
 MIN_PAPER_DAYS = 30
@@ -63,6 +63,13 @@ class AutoTrader:
             blockers.append("kill switch aktif")
         return blockers
 
+    def record_close(self, symbol: str, realized_r: float) -> None:
+        """Catat trade selesai: perbarui R harian (stop -3R) dan lepas slot."""
+        self.realized_r_today += realized_r
+        self.completed_trades += 1
+        self.open_positions = [p for p in self.open_positions
+                               if p.get("symbol") != symbol]
+
     def place(self, intent: OrderIntent) -> dict:
         if len(self.open_positions) >= MAX_OPEN:
             return {"status": "rejected", "reason": f"slot penuh (maks {MAX_OPEN} OPEN)"}
@@ -80,3 +87,21 @@ class AutoTrader:
         raise NotImplementedError(
             "Adapter live per exchange belum diaktifkan. Aktifkan hanya sesudah "
             "gerbang paper lolos + keputusan pemilik + key tanpa withdraw + modal kecil.")
+
+
+def gate_from_journal(journal_path: str) -> GateResult:
+    """Hitung gerbang dari jurnal trade, bukan dari klaim pemanggil.
+
+    Jurnal format ScalpLab: baris berisi tanggal YYYY-MM-DD dan penanda
+    CLOSE TP1 / CLOSE SL / TIME STOP untuk trade selesai.
+    Tanggal paper mulai = tanggal pertama di jurnal.
+    """
+    try:
+        text = open(journal_path, encoding="utf-8").read()
+    except OSError:
+        return GateResult(ok=False, reasons=[f"jurnal tidak ditemukan: {journal_path}"])
+    dates = [dt.date.fromisoformat(d) for d in re.findall(r"\b(20\d\d-\d\d-\d\d)\b", text)]
+    if not dates:
+        return GateResult(ok=False, reasons=["jurnal tanpa tanggal, gerbang tidak bisa dihitung"])
+    completed = len(re.findall(r"CLOSE (?:TP1|SL)|TIME STOP", text))
+    return check_paper_gate(min(dates), completed)
